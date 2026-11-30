@@ -25,6 +25,7 @@ const navConfig: Record<UserRole, { base: string; items: NavItem[] }> = {
       { label: 'Subjects', path: '/student/subjects', icon: BookOpen },
       { label: 'Test Catalog', path: '/student/tests', icon: ClipboardList },
       { label: 'History', path: '/student/history', icon: History },
+      { label: 'Performance', path: '/student/performance', icon: BarChart3 },
       { label: 'Plans & Billing', path: '/student/plans', icon: Crown },
       { label: 'Notifications', path: '/student/notifications', icon: Bell },
       { label: 'Profile', path: '/student/profile', icon: User },

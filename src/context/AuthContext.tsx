@@ -58,7 +58,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .select('*')
         .eq('user_id', userId)
         .maybeSingle();
-      setTeacherProfile(tpData as TeacherProfile | null);
+      const tp = tpData as TeacherProfile | null;
+      setTeacherProfile(tp);
+
+      // Teacher details typed at sign-up are kept in the sign-up metadata, because with email
+      // confirmation there is no session yet to save them. Apply them on the first sign-in.
+      if (tp && !tp.qualifications && !tp.specialization && !tp.experience_years) {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const meta = sessionData.session?.user.user_metadata as Record<string, unknown> | undefined;
+        const qualifications = typeof meta?.qualifications === 'string' ? meta.qualifications : '';
+        const specialization = typeof meta?.specialization === 'string' ? meta.specialization : '';
+        const experience = Number(meta?.experience_years ?? 0) || 0;
+        if (qualifications || specialization || experience) {
+          const { data: updated } = await supabase
+            .from('teacher_profiles')
+            .update({ qualifications, specialization, experience_years: experience })
+            .eq('user_id', userId)
+            .select('*')
+            .maybeSingle();
+          if (updated) setTeacherProfile(updated as TeacherProfile);
+        }
+      }
     } else {
       setTeacherProfile(null);
     }
@@ -162,6 +182,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             phone: extra?.phone ?? '',
             board_id: extra?.board_id ?? '',
             class_id: extra?.class_id ?? '',
+            qualifications: extra?.qualifications ?? '',
+            experience_years: extra?.experience_years ?? 0,
+            specialization: extra?.specialization ?? '',
           },
         },
       });

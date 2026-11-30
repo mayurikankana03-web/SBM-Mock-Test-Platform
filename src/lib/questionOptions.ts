@@ -60,3 +60,14 @@ export async function uploadQuestionImage(file: File, prefix = 'q'): Promise<str
   if (error) throw error;
   return supabase.storage.from('question-images').getPublicUrl(fileName).data.publicUrl;
 }
+
+/** Returns true when the subject already has a question with the same text (ignoring case and spacing). */
+export async function hasDuplicateQuestion(subjectId: string, text: string, excludeId: string | null): Promise<boolean> {
+  const { data, error } = await supabase.rpc('find_duplicate_question', {
+    p_subject_id: subjectId,
+    p_text: text,
+    p_exclude_id: excludeId,
+  });
+  // if the check itself fails, do not block saving
+  return !error && !!data;
+}

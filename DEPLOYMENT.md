@@ -11,14 +11,24 @@ Written for doing everything from a phone browser. Do the steps in order.
    - `20260910000000_11_monetization_notifications.sql`
    - `20260911000000_12_attempts_security_packages_contact.sql`
    - `20260911000100_13_storage_question_images.sql`
+   - `20260911000200_14_duplicate_question_check.sql`
+   After the files, run `supabase/tests/security_checks.sql` (see `TESTING.md`). Every row must say PASS.
 4. If a file shows an error, STOP and send me the exact message. Do not run later files.
-5. **Create the first admin.** The old migration 03 only worked on the original database.
-   - Open the website, tap Register, and create your own student account with your real email.
+5. **Create the first admin.** Do this safely:
+   - FIRST turn "Confirm email" ON (step 7 below) so nobody can register with an email they do not own.
+   - Old migrations 03 and 09 promote a fixed user id and the email `teamnotes.common@gmail.com`, but only once, at the moment they are run. If that email is yours, it is promoted automatically when the account exists at that time. Otherwise use the method below.
+   - Open the website, tap Register, and create your own account with your real email. Confirm it from the email.
    - In SQL Editor run (change the email):
      ```sql
      update public.profiles set role = 'admin' where email = 'you@example.com';
      ```
    - Sign out and sign in again. You will see the admin panel.
+   - **Check that only the people you expect are admins:**
+     ```sql
+     select email, role from public.profiles where role = 'admin';
+     ```
+     If you see an email you do not recognise, demote it with `update public.profiles set role = 'student' where email = '...';` and tell me.
+   - Admin accounts can never be created from the public Register page.
 6. **Authentication settings** (Authentication > URL Configuration):
    - **Site URL**: `https://YOUR-DOMAIN` (your Vercel address or custom domain)
    - **Redirect URLs**: add `https://YOUR-DOMAIN/**`

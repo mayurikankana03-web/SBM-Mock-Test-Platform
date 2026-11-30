@@ -7,7 +7,7 @@ import { useToast } from '@/components/ui/Toast';
 import { PageHeader } from '@/components/ui';
 import { FullPageSpinner } from '@/components/ui/Spinner';
 import { useHierarchy } from '@/lib/useHierarchy';
-import { saveQuestionOptions } from '@/lib/questionOptions';
+import { saveQuestionOptions, uploadQuestionImage, hasDuplicateQuestion } from '@/lib/questionOptions';
 import type { QuestionType, Difficulty, Question } from '@/types/database';
 
 interface OptionRow {
@@ -344,6 +344,13 @@ export default function QuestionForm() {
     if (!validOptions.some((o) => o.is_correct)) {
       toast('Please mark one option as the correct answer', 'error');
       return;
+    }
+
+    if (form.subject_id && form.question_text.trim()) {
+      const duplicate = await hasDuplicateQuestion(form.subject_id, form.question_text, isEdit && id ? id : null);
+      if (duplicate && !window.confirm('A question with the same text already exists in this subject. Save it anyway?')) {
+        return;
+      }
     }
 
     setSaving(true);
@@ -692,6 +699,38 @@ export default function QuestionForm() {
                   }}
                   disabled={form.question_type === 'true_false'}
                 />
+                {form.question_type === 'mcq' && (
+                  opt.image_url ? (
+                    <button
+                      type="button"
+                      title="Remove option image"
+                      onClick={() => setOptions((prev) => prev.map((o, i) => (i === idx ? { ...o, image_url: '' } : o)))}
+                      className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-lg border border-brand-500"
+                    >
+                      <img src={opt.image_url} alt="" className="h-full w-full object-cover" />
+                    </button>
+                  ) : (
+                    <label title="Add option image" className="flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-lg border border-navy-700 text-navy-400 hover:border-navy-600">
+                      <ImageIcon className="h-4 w-4" />
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = '';
+                          if (!file) return;
+                          try {
+                            const url = await uploadQuestionImage(file, 'opt');
+                            setOptions((prev) => prev.map((o, i) => (i === idx ? { ...o, image_url: url } : o)));
+                          } catch (err) {
+                            toast(err instanceof Error ? err.message : 'Failed to upload image', 'error');
+                          }
+                        }}
+                      />
+                    </label>
+                  )
+                )}
                 {form.question_type === 'mcq' && options.length > 2 && (
                   <button
                     type="button"

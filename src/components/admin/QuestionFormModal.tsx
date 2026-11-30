@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/components/ui/Toast';
 import { Modal } from '@/components/ui/Modal';
-import { saveQuestionOptions, uploadQuestionImage } from '@/lib/questionOptions';
+import { saveQuestionOptions, uploadQuestionImage, hasDuplicateQuestion } from '@/lib/questionOptions';
 import type {
   EducationCategory, Board, Exam, ClassLevel, Subject, Chapter, Topic,
   QuestionType, Difficulty, QuestionWithRelations,
@@ -274,6 +274,13 @@ export function QuestionFormModal({ open, onClose, onSaved, hierarchy, editQuest
     if (!validOptions.some((o) => o.is_correct)) {
       toast('Please mark one option as the correct answer', 'error');
       return;
+    }
+
+    if (form.subject_id && form.question_text.trim()) {
+      const duplicate = await hasDuplicateQuestion(form.subject_id, form.question_text, editQuestion?.id ?? null);
+      if (duplicate && !window.confirm('A question with the same text already exists in this subject. Save it anyway?')) {
+        return;
+      }
     }
 
     setSaving(true);

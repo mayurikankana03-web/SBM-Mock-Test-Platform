@@ -26,6 +26,7 @@ const TestRunner = lazy(() => import('@/pages/student/TestRunner'));
 const TestResult = lazy(() => import('@/pages/student/TestResult'));
 const StudentHistory = lazy(() => import('@/pages/student/History'));
 const StudentProfile = lazy(() => import('@/pages/student/Profile'));
+const StudentPerformance = lazy(() => import('@/pages/student/Performance'));
 const StudentPlans = lazy(() => import('@/pages/student/Plans'));
 const Notifications = lazy(() => import('@/pages/shared/Notifications'));
 
@@ -101,6 +102,7 @@ export default function App() {
                 <Route path="/student/subjects" element={<SuspenseWrapper><StudentSubjects /></SuspenseWrapper>} />
                 <Route path="/student/tests" element={<SuspenseWrapper><StudentTests /></SuspenseWrapper>} />
                 <Route path="/student/history" element={<SuspenseWrapper><StudentHistory /></SuspenseWrapper>} />
+                <Route path="/student/performance" element={<SuspenseWrapper><StudentPerformance /></SuspenseWrapper>} />
                 <Route path="/student/plans" element={<SuspenseWrapper><StudentPlans /></SuspenseWrapper>} />
                 <Route path="/student/notifications" element={<SuspenseWrapper><Notifications /></SuspenseWrapper>} />
                 <Route path="/student/profile" element={<SuspenseWrapper><StudentProfile /></SuspenseWrapper>} />

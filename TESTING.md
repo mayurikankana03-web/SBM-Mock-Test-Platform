@@ -38,6 +38,10 @@ No automated test suite exists in this project. Nothing below has been run again
 
 ## 4. Security checks (run in Supabase SQL Editor)
 
+**Easiest: run `supabase/tests/security_checks.sql`.** Paste the whole file and run it. It changes nothing (rolls back) and prints one PASS / FAIL / SKIP row per test, covering: students cannot read answers, edit scores, insert attempts, call grading, make themselves premium/admin, approve payments, grant subscriptions or see other people's data; signed-out visitors see nothing; a pending teacher cannot self-approve. SKIP means the needed account does not exist yet (register one and rerun). It was written without being able to run it, so if it shows an SQL error, send me the message.
+
+The manual blocks below do the same checks one by one.
+
 Replace `STUDENT-UUID` with a real student id from `select id, email from public.profiles;`. Each block ends with `rollback`, so nothing is saved.
 
 ```sql
@@ -76,6 +80,18 @@ Teacher checks (use a teacher id):
 - A teacher editing another teacher's mock test must fail.
 
 Admin checks: a student calling `admin_review_payment` or `admin_grant_subscription` must fail with "Only administrators...".
+
+## 4b. Question bank
+
+| Check | Expected |
+|---|---|
+| Add question: choose Category > Board > Exam > Class > Subject > Chapter > Topic | Each list only shows items under the one above; changing a higher level clears the lower ones |
+| Save a question whose text already exists in the same subject | Asks "Save it anyway?"; saving a different text does not ask |
+| Edit a question and save; then open an old result of a student who answered it | The student's chosen option is still shown (options are updated, not recreated) |
+| Add an image to a question and to an option (admin), then view it in a test | Both images show |
+| Teacher: try a subject not assigned to them | Not listed; direct database insert is refused |
+| Search and page through more than 20 questions | Search filters; Next/Previous work |
+| Write `$x^2 + 3$` in a question | Shows as a formula (needs internet for the formula library) |
 
 ## 5. Mobile checks (Android Chrome)
 
