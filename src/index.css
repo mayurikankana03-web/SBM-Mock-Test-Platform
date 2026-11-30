@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-navy-800/40;
+  }
+
+  body {
+    @apply bg-navy-950 text-white antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-600;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition-all hover:bg-brand-600 hover:shadow-brand-500/40 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-navy-700 bg-navy-800/50 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:border-brand-500 hover:bg-navy-800 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-navy-200 transition-all hover:bg-navy-800 hover:text-white;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-error-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-error-700 active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .card {
+    @apply rounded-xl border border-navy-800 bg-navy-900/60 backdrop-blur-sm transition-all;
+  }
+
+  .card-hover {
+    @apply hover:border-brand-500/40 hover:bg-navy-900/80 hover:shadow-lg hover:shadow-brand-500/10;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-navy-700 bg-navy-900/80 px-4 py-2.5 text-sm text-white placeholder-navy-500 transition-all focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20;
+  }
+
+  .input-label {
+    @apply mb-1.5 block text-sm font-medium text-navy-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-success-500/15 text-success-400 border border-success-500/20;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-500/15 text-warning-400 border border-warning-500/20;
+  }
+
+  .badge-error {
+    @apply badge bg-error-500/15 text-error-400 border border-error-500/20;
+  }
+
+  .badge-info {
+    @apply badge bg-brand-500/15 text-brand-400 border border-brand-500/20;
+  }
+
+  .badge-neutral {
+    @apply badge bg-navy-700/50 text-navy-300 border border-navy-600;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-navy-300 transition-all hover:bg-navy-800 hover:text-white;
+  }
+
+  .sidebar-link-active {
+    @apply bg-brand-500/15 text-brand-400 hover:bg-brand-500/20 hover:text-brand-400;
+  }
+
+  .stat-card {
+    @apply card p-5 transition-all hover:border-brand-500/30;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-brand-300 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-navy-900/40 backdrop-blur-md border border-navy-800/60;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}
